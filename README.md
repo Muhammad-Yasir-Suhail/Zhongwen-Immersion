@@ -5,7 +5,7 @@ A self-contained Mandarin Chinese learning system that takes you from your first
 <!-- top -->
 <p align="center"><img src="docs/screenshots/01-welcome.jpg" alt="Zhongwen Immersion home page" width="860"></p>
 
-<p align="center"><b><a href="dist/ZhongwenImmersion.apk">⬇ Download the Android app (APK)</a></b> &nbsp;·&nbsp; <a href="#running-it">Run the website</a> &nbsp;·&nbsp; <a href="#whats-inside">All features</a></p>
+<p align="center"><b><a href="https://zhongwen-immersion.vercel.app">🌐 Open the website</a></b> &nbsp;·&nbsp; <b><a href="dist/ZhongwenImmersion.apk">⬇ Download the Android app (APK)</a></b> &nbsp;·&nbsp; <a href="#running-it">Run the website</a> &nbsp;·&nbsp; <a href="#whats-inside">All features</a></p>
 
 ## Highlights
 
@@ -37,6 +37,8 @@ A self-contained Mandarin Chinese learning system that takes you from your first
 <!-- /top -->
 
 ## Running it
+
+**Hosted version:** https://zhongwen-immersion.vercel.app works in any browser with nothing to install. On the hosted site YouTube doesn't let the app read subtitles, so videos show YouTube's own captions in the player; tappable subtitles need the Android app or the version below that runs on your computer.
 
 Requires [Node.js](https://nodejs.org) (any recent version). No install step and no internet needed after setup (except for YouTube and AI).
 

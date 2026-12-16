@@ -1,0 +1,36 @@
+{
+  "rewrites": [
+    {
+      "source": "/yt-proxy",
+      "destination": "/api/yt-proxy"
+    },
+    {
+      "source": "/yt-captions",
+      "destination": "/api/yt-captions"
+    },
+    {
+      "source": "/yt-hascc",
+      "destination": "/api/yt-hascc"
+    },
+    {
+      "source": "/tts",
+      "destination": "/api/tts"
+    }
+  ],
+  "functions": {
+    "api/*.mjs": {
+      "maxDuration": 60
+    }
+  },
+  "headers": [
+    {
+      "source": "/dist/(.*)\\.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        }
+      ]
+    }
+  ]
+}

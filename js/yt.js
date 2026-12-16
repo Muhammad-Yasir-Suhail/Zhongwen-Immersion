@@ -16,7 +16,7 @@ async function getPage(url) {
     return r.text();
   }
   const r = await fetch('/yt-proxy?u=' + encodeURIComponent(url));
-  if (!r.ok) throw new Error(r.status === 404 ? 'Start the app with start.bat to load more videos' : 'YouTube ' + r.status);
+  if (!r.ok) throw new Error(r.status === 404 ? location.hostname === 'localhost' ? 'Start the app with start.bat to load more videos' : 'Videos could not be loaded right now' : 'YouTube ' + r.status);
   return r.text();
 }
 

@@ -128,7 +128,7 @@ export function subtitleBar(host, p) {
   // Website: the local server fetches YouTube's subtitles for this video
   let fetching = false;
   const fromServer = async () => {
-    if (window.ZhongwenApp?.android || location.protocol !== 'http:' || (subs?.ja?.length && (subs.src !== 'youtube' || subs.en?.length))) return;
+    if (window.ZhongwenApp?.android || !/^https?:$/.test(location.protocol) || (subs?.ja?.length && (subs.src !== 'youtube' || subs.en?.length))) return;
     fetching = true; if (!subs?.ja?.length) shell();
     try {
       const r = await fetch('/yt-captions?v=' + encodeURIComponent(p.id)); const d = r.ok ? await r.json() : {};
@@ -136,7 +136,7 @@ export function subtitleBar(host, p) {
       if (d.ja) await onCaptions({ detail: { id: p.id, kind: d.kind, type: 'ja', text: d.ja } });
       if (!d.en && d.needsEn && d.ja) { try { d.en = (await (await fetch('/yt-captions?en=1&v=' + encodeURIComponent(p.id))).json()).en; } catch { /* no English */ } }
       if (d.en) await onCaptions({ detail: { id: p.id, kind: d.kind, type: 'en', text: d.en } });
-      if (!d.ja && !subs?.ja?.length) { host.dataset.none = r.status === 404 ? 'old' : d.tracks === 0 ? 'none' : d.tracks === -2 ? 'busy' : 'fail'; shell(); if (d.from) p.onNoSubs?.(d.from); if (d.tracks === -2 && !fromServer.retried) { fromServer.retried = true; setTimeout(() => { if (host.isConnected) fromServer(); }, 30000); } }
+      if (!d.ja && !subs?.ja?.length) { host.dataset.none = r.status === 404 ? 'old' : d.tracks === 0 ? 'none' : d.tracks === -2 ? 'busy' : d.status === 'LOGIN_REQUIRED' ? 'blocked' : 'fail'; shell(); if (d.from || host.dataset.none === 'blocked') p.onNoSubs?.(d.from || ''); if (d.tracks === -2 && !fromServer.retried) { fromServer.retried = true; setTimeout(() => { if (host.isConnected) fromServer(); }, 30000); } }
     } catch { fetching = false; if (!subs?.ja?.length) shell(); }
   };
 
@@ -148,6 +148,7 @@ export function subtitleBar(host, p) {
       const msg = host.dataset.none === 'old' ? 'The app\'s server is an older version that can\'t get YouTube\'s subtitles. Close the start.bat window and run start.bat again, then reload this page.'
         : host.dataset.none === 'none' ? 'This video has no subtitles on YouTube. Load a subtitle file or make them with AI.'
         : host.dataset.none === 'busy' ? 'This video has no Chinese subtitles, and YouTube isn\'t translating them for the app right now, so the video shows YouTube\'s auto-translated Chinese captions instead. Try again later for tappable ones, or load a subtitle file / make them with AI.'
+        : host.dataset.none === 'blocked' ? 'On this website YouTube doesn\'t let the app read subtitles, so the video shows YouTube\'s own Chinese captions instead (auto-translated when needed). For tappable subtitles, use the Android app or run the app on your computer with start.bat.'
         : host.dataset.none === 'fail' ? 'YouTube didn\'t send subtitles for this video just now. Try again in a minute, or load a subtitle file / make them with AI.'
         : window.ZhongwenApp?.android ? 'Play the video: YouTube\'s Chinese subtitles turn into tappable subtitles here (if the video has them). Or load a file / make them with AI.' : 'Get word-by-word subtitles with tone-coloured pinyin, word meanings and English for this video.';
       host.innerHTML = `<div class="sub-empty"><b>Tappable subtitles</b><span class="small">${msg}</span>

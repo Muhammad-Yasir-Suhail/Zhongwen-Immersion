@@ -262,7 +262,7 @@ async function player(view, id) {
     id, time: now, seek: t => yt?.seekTo?.(t, true), pause: () => yt?.pauseVideo?.(), play: () => yt?.playVideo?.(), playing: () => yt?.getPlayerState?.() === 1,
     onReady: () => { cc = !bar.has(); if (yt?.loadModule) captions(yt, cc); ccBtn.classList.toggle('off', !cc); setTimeout(() => askEnglish(yt, bar), 800); setTimeout(() => autoTranslate(yt, bar), 3500); },
     onEnglish: () => { if (yt?.loadModule) captions(yt, cc); },
-    onNoSubs: from => { if (yt?.loadModule) { cc = true; ccBtn.classList.remove('off'); translateInPlayer(yt, from); } },
+    onNoSubs: from => { if (yt?.loadModule) { cc = true; ccBtn.classList.remove('off'); captions(yt, true); translateInPlayer(yt, from); } },
   });
   cc = !bar.has(); ccBtn.classList.toggle('off', !cc);
   yt = new YT.Player('vp-yt', { host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: { cc_load_policy: cc ? 1 : 0, cc_lang_pref: 'zh-Hans', hl: 'zh-CN', rel: 0, playsinline: 1, start: t0, modestbranding: 1, origin: location.origin },
@@ -347,7 +347,7 @@ async function shortsFeed(view, params) {
     view.querySelector('[data-like]').classList.toggle('on', rating()[v.id] === 1);
     bar?.destroy(); const fresh = document.createElement('div'); fresh.className = 'sh-subhost'; hostRef.replaceWith(fresh); hostRef = fresh;
     bar = subtitleBar(fresh, { id: v.id, time: () => yt?.getCurrentTime?.() || 0, seek: t => yt?.seekTo?.(t, true), pause: () => yt?.pauseVideo?.(), play: () => yt?.playVideo?.(), playing: () => yt?.getPlayerState?.() === 1,
-      compact: true, onReady: () => { captions(yt, false); setTimeout(() => askEnglish(yt, bar), 800); setTimeout(() => autoTranslate(yt, bar), 3500); }, onEnglish: () => captions(yt, false), onNoSubs: from => { if (yt?.loadModule) translateInPlayer(yt, from); } });
+      compact: true, onReady: () => { captions(yt, false); setTimeout(() => askEnglish(yt, bar), 800); setTimeout(() => autoTranslate(yt, bar), 3500); }, onEnglish: () => captions(yt, false), onNoSubs: from => { if (yt?.loadModule) { captions(yt, true); translateInPlayer(yt, from); } } });
     if (yt?.loadVideoById) { yt.loadVideoById(v.id); captions(yt, !bar.has()); }
     fill();
   };

@@ -1,0 +1,10 @@
+android/
+tools/raw/
+tools/urdu/
+node_modules/
+docs/
+.claude/
+.env
+.env.*
+*.jks
+*.keystore

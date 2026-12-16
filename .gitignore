@@ -24,3 +24,9 @@ android/build/
 android/local.properties
 # signing key: keep a private backup, never publish it
 android/keystore/
+
+# Vercel project link (local only)
+.vercel/
+
+.vercel
+.env*
