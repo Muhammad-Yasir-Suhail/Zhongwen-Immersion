@@ -1,0 +1,12 @@
+<!-- Kitsune the fox (app mascot), white on the orange launcher background -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.43" android:scaleY="0.43" android:translateX="11" android:translateY="21">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M58 76 Q48 36 58 16 Q80 28 96 54 Z M142 76 Q152 36 142 16 Q120 28 104 54 Z"/>
+        <path android:fillColor="#FFFFC7AA" android:pathData="M63 66 Q57 42 62 30 Q76 40 87 54 Z M137 66 Q143 42 138 30 Q124 40 113 54 Z"/>
+        <path android:fillColor="#FF3A2A22" android:pathData="M58 16 Q54 24 55 33 L68 26 Q63 20 58 16 Z M142 16 Q146 24 145 33 L132 26 Q137 20 142 16 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M52 92 C52 62 74 46 100 46 C126 46 148 62 148 92 C148 104 140 114 128 120 L100 133 L72 120 C60 114 52 104 52 92 Z M54 94 L36 110 L62 113 Z M146 94 L164 110 L138 113 Z"/>
+        <path android:fillColor="#FFFFE2D2" android:pathData="M66 103 C76 98 90 97 100 106 C110 97 124 98 134 103 C129 117 115 126 100 134 C85 126 71 117 66 103 Z"/>
+        <path android:fillColor="#FF3A2A22" android:pathData="M75.5 90 a6.5 8.5 0 1 0 13 0 a6.5 8.5 0 1 0 -13 0 Z M111.5 90 a6.5 8.5 0 1 0 13 0 a6.5 8.5 0 1 0 -13 0 Z M94.5 108 Q100 103.5 105.5 108 Q103 113.5 100 113.5 Q97 113.5 94.5 108 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M83.5 85.5 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0 Z M119.5 85.5 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0 Z"/>
+    </group>
+</vector>

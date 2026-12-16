@@ -1,0 +1,9 @@
+<resources>
+    <color name="card_bg">#FFF6F2EC</color>
+    <color name="card_text">#FF2A1D18</color>
+    <color name="card_muted">#FF6E5D55</color>
+    <color name="accent">#FFEE5A2C</color>
+    <color name="accent_soft">#FFFDE6DC</color>
+    <color name="on_accent_soft">#FFC9431B</color>
+    <color name="bar">#FFF6F2EC</color>
+</resources>

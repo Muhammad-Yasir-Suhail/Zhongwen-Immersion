@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2ec">
+<title>Zhongwen Immersion — learn Chinese from zero to HSK 9</title>
+<meta name="description" content="Learn Mandarin Chinese with flashcards, real-life situations, dramas with clickable pinyin subtitles, tone practice and games. Offline and free.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23d93a3a'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>中</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <button class="icon-btn side-close" id="side-close" aria-label="Close menu">✕</button>
+    <a class="brand" href="#/"><span class="brand-slot"></span><span><b>Zhongwen</b><small>Immersion</small></span></a>
+    <a class="me-chip" href="#/me"><span class="lv" id="me-lv">1</span><span><b id="me-name">Your profile</b><small id="me-sub">0 XP · 🔥 0</small></span></a>
+    <nav id="nav">
+      <a href="#/" data-r="home"><i>⌂</i>Home</a>
+      <a href="#/decks" data-r="decks"><i>▤</i>Flashcards<b id="due-badge"></b></a>
+      <a href="#/situations" data-r="situations"><i>🏮</i>Situations<span class="new-tag">NEW</span></a>
+      <a href="#/games" data-r="games"><i>🎮</i>Games<span class="new-tag">NEW</span></a>
+      <div class="nav-group">Learn</div>
+      <a href="#/kana" data-r="kana"><i>ā</i>Pinyin &amp; Tones</a>
+      <a href="#/kanji" data-r="kanji"><i>字</i>Hanzi</a>
+      <a href="#/vocab" data-r="vocab"><i>词</i>Vocabulary</a>
+      <a href="#/grammar" data-r="grammar"><i>文</i>Grammar</a>
+      <a href="#/dictionary" data-r="dictionary"><i>典</i>Dictionary</a>
+      <div class="nav-group">Practice</div>
+      <a href="#/speaking" data-r="speaking"><i>说</i>Speaking</a>
+      <a href="#/accent" data-r="accent"><i>声</i>Tone Coach</a>
+      <a href="#/listening" data-r="listening"><i>听</i>Listening</a>
+      <a href="#/reader" data-r="reader"><i>读</i>Reading</a>
+      <a href="#/writing" data-r="writing"><i>写</i>Writing</a>
+      <a href="#/simulator" data-r="simulator"><i>演</i>Simulators</a>
+      <a href="#/jlpt" data-r="jlpt"><i>考</i>HSK Tests</a>
+      <div class="nav-group">Watch &amp; read</div>
+      <a href="#/videos" data-r="videos"><i>🎬</i>Dramas &amp; Video</a>
+      <a href="#/youtube" data-r="youtube"><i>▶</i>Chinese YouTube</a>
+      <a href="#/immersion" data-r="immersion"><i>⏯</i>Subtitle player</a>
+      <a href="#/material" data-r="material"><i>资</i>My Material</a>
+      <div class="nav-group">You</div>
+      <a href="#/me" data-r="me"><i>🐼</i>Streak, league &amp; badges</a>
+      <a href="#/progress" data-r="progress"><i>◎</i>Progress &amp; Weak Spots</a>
+      <a href="#/stats" data-r="stats"><i>▥</i>Statistics</a>
+      <a href="#/browse" data-r="browse"><i>☰</i>Browse cards</a>
+      <a href="#/settings" data-r="settings"><i>⚙</i>Settings</a>
+      <a href="#/welcome" data-r="welcome"><i>ⓘ</i>About this app</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme"><button data-theme-set="light">☀ Light</button><button data-theme-set="dark">☾ Dark</button><button data-theme-set="auto">Auto</button></div>
+  </aside>
+  <header id="topbar"><button id="menu-btn" class="icon-btn" aria-label="Menu">☰</button><span id="top-title">Zhongwen Immersion</span>
+    <div class="chips"><a class="chip fire" id="chip-streak" href="#/me" aria-label="Streak">🔥 0</a><a class="chip xp" id="chip-xp" href="#/me" aria-label="XP today">⚡ 0</a></div>
+    <button id="quick-dict" class="icon-btn" title="Quick dictionary (/)" aria-label="Dictionary">典</button></header>
+  <main id="view"><div class="boot">Loading…</div></main>
+  <nav id="tabbar" aria-label="Main">
+    <a href="#/" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#/learn" data-t="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Learn</a>
+    <a href="#/practice" data-t="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Practice</a>
+    <a href="#/watch" data-t="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Watch</a>
+    <a href="#/me" data-t="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4-6 5-6 10a6 6 0 0 0 12 0c0-5-3-6-6-10z"/></svg>Me</a>
+  </nav>
+</div>
+<div id="popup" class="popup hidden"></div>
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

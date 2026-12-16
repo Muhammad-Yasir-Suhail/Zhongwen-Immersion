@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Zhongwen Immersion</string>
+    <string name="widget_name">Hanzi card</string>
+    <string name="widget_desc">A Chinese character with its pinyin, meaning and voice. Changes each time you unlock.</string>
+    <string name="widget_settings">Hanzi widget settings</string>
+    <string name="speak">Play pronunciation</string>
+    <string name="next">Next character</string>
+    <string name="channel_card">Lock-screen hanzi card</string>
+    <string name="channel_card_desc">Shows the current character on your lock screen.</string>
+    <string name="channel_bg">Hanzi updates running</string>
+    <string name="channel_bg_desc">Needed to change the character when you unlock your phone.</string>
+</resources>

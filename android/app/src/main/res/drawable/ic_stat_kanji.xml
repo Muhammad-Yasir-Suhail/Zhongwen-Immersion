@@ -1,0 +1,4 @@
+<!-- The kanji 日 drawn as strokes: notification icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6,2.5h12v19h-2.4v-1.3H8.4v1.3H6zM8.4,4.8v5.9h7.2V4.8zM8.4,13v5h7.2v-5z"/>
+</vector>

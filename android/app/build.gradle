@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signing key for release builds (created by build-apk.ps1). Keep keystore/ safe: updates must be signed with the same key.
+def ksFile = rootProject.file('keystore/keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace 'com.zhongwen.immersion'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.zhongwen.immersion'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main { assets.srcDirs += ["$buildDir/generated/web-assets"] }
+    }
+}
+
+// Copies the web app (the same files the desktop version serves) into the APK under assets/www/,
+// adding the Android bridge script that provides voice, speech recognition, file saving and AI requests.
+def webRoot = rootProject.file('..')
+tasks.register('copyWebApp', Copy) {
+    into "$buildDir/generated/web-assets/www"
+    from(webRoot) {
+        include 'index.html', 'css/**', 'js/**', 'data/**', 'vendor/**'
+        exclude '**/*.map'
+        // The Android build unpacks *.gz assets and drops the extension; the tokenizer needs the gzip files as they are
+        rename '(.+)\\.gz$', '$1.gzx'
+        filesMatching('index.html') {
+            filter { String line -> line.contains('</head>') ? '<script src="js/android-bridge.js"></script>\n</head>' : line }
+        }
+    }
+    from('src/main/web') { into 'js' }
+}
+preBuild.dependsOn 'copyWebApp'
