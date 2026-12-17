@@ -222,3 +222,15 @@ async function boot() {
   setInterval(updateBadge, 60000);
 }
 boot().catch(e => { console.error(e); $('#view').innerHTML = `<div class="card"><h2>Startup failed</h2><p>Make sure you opened the app through the local server (start.bat), not as a file.</p><pre class="small">${esc(e.stack || e)}</pre></div>`; });
+
+// installable web app (not inside the Android app, which has its own files)
+if ('serviceWorker' in navigator && location.hostname !== 'appassets.androidplatform.net' && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  let installEvt = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; document.body.classList.add('can-install'); });
+  addEventListener('appinstalled', () => { installEvt = null; document.body.classList.remove('can-install'); });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.pwa-install') || !installEvt) return;
+    e.preventDefault(); installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; document.body.classList.remove('can-install'); });
+  });
+}

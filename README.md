@@ -55,6 +55,8 @@ Use **Chrome or Edge**. They give the best Chinese text-to-speech, and their spe
 
 **Installing:** copy the APK to your phone and open it. Android will ask you to allow installing apps from that source (for example from Files or Chrome). The first launch builds the decks, which takes about a minute.
 
+**If the phone blocks the APK** (Samsung *Auto Blocker*, or Google Play Protect saying it is from an unknown developer): those protections only allow apps from Google Play or the Galaxy Store, so a downloaded APK can't get past them. Install the website as an app instead. Open https://zhongwen-immersion.vercel.app in Chrome on the phone and tap **📲 Install app** (or Chrome menu ⋮ → *Add to Home screen* → *Install*). It gets its own icon, opens full-screen and works offline. On iPhone, use Safari: Share → *Add to Home Screen*. If you still want the APK, the phone's owner can turn Auto Blocker off for a moment in *Settings → Security and privacy → Auto Blocker*, install it, then turn it back on.
+
 **Hanzi widget:** long-press the home screen → Widgets → Zhongwen Immersion → **Hanzi card**. You can also open the app's Settings → *Hanzi widget & lock screen*.
 
 - Choose the level: HSK 1–6 or HSK 7–9. Characters come in order of frequency, and the widget remembers where you are.

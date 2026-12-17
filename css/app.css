@@ -1018,3 +1018,7 @@ ruby rt { font-family: var(--ui, system-ui), sans-serif; letter-spacing: 0; }
 .seo-intro { max-width: 760px; margin: 0 auto; line-height: 1.6; }
 .seo-intro h1 { font-size: 1.6rem; color: var(--text, inherit); margin: 0 0 .5em; }
 .seo-intro li { margin: .3em 0; }
+
+/* install-as-app button: shown only when the browser offers it */
+body:not(.can-install) .pwa-install { display: none; }
+.lp-apk-note { font-size: 13px; color: var(--muted); max-width: 520px; margin-top: 10px; }
